@@ -1,6 +1,6 @@
 # CIR - Cyber Issue Record
 
-> **Status: draft (v0.5).** The format is not stable and fields may change.
+> **Version 1.0.0.** The format is stable: [SPEC.md, Versioning](./SPEC.md#versioning) says what may change, [`CHANGELOG.md`](./CHANGELOG.md) what did.
 
 ## Why CIR
 
@@ -78,12 +78,15 @@ Public authorities are added to the registry through a pull request reviewed by 
 
 ## Template
 
-The full template, with every field, is in [`cir.yml`](./cir.yml). The field-level specification is in [`SPEC.md`](./SPEC.md), the JSON Schema in [`cir.schema.json`](./cir.schema.json), and the version history in [`CHANGELOG.md`](./CHANGELOG.md). To contribute, see [`CONTRIBUTING.md`](./CONTRIBUTING.md).
+The full template, with every field, is in [`cir.yml`](./cir.yml). The field-level specification is in [`SPEC.md`](./SPEC.md), with the [rules a validator applies](./SPEC.md#validation-rules), the JSON Schema in [`cir.schema.json`](./cir.schema.json), and the version history in [`CHANGELOG.md`](./CHANGELOG.md). To contribute, see [`CONTRIBUTING.md`](./CONTRIBUTING.md).
 
 ## Roadmap
 
 - [x] Field-level specification (types, enums, required fields)
 - [x] JSON Schema: [`cir.schema.json`](./cir.schema.json)
-- [x] Scoring model: `cir-risk/0.1`
+- [x] Scoring model: `cir-risk/1.0`, with [test vectors](./tests/scoring-vectors.json)
 - [x] Examples: [`examples/`](./examples/)
-- [ ] Reference CLI: validate, score, export by TLP
+- [x] Validation rules a schema cannot check: [R-01 to R-37](./SPEC.md#validation-rules), with one test record each in [`tests/rules/`](./tests/rules/) where written
+- [ ] Reference CLI: validate (schema and rules), score (`cir-risk/1.0` against the test vectors), export by TLP ([X-01 to X-06](./SPEC.md#export-rules))
+- [ ] Test records for the remaining rules, for exports and for inheritance chains, run by the CLI
+- [ ] Mappings to and from OSV, CSAF/VEX, CVE 5 and STIX

@@ -19,8 +19,9 @@ An issue is enough. You do not need to propose the fix.
    - [`SPEC.md`](./SPEC.md), the reference;
    - [`cir.schema.json`](./cir.schema.json), so tools can check the new rule;
    - [`cir.yml`](./cir.yml) and the [examples](./examples/) when a field is added or renamed;
+   - [`tests/schema/`](./tests/schema/) with a record that must now pass or fail (`*.bad.yml`), and [`tests/rules/`](./tests/rules/) when the change is a rule the schema cannot check;
    - [`CHANGELOG.md`](./CHANGELOG.md), under the next version, marked **Breaking** if an existing record could become invalid.
-3. **Checks pass**: every example validates against the schema (`python tests/validate.py`).
+3. **Checks pass**: `python tests/validate.py` validates the examples, the test records, the template and the registry.
 4. **A maintainer reviews and merges.** Maintainers decide what goes in a version.
 
 Rules of thumb for a change:
@@ -35,7 +36,7 @@ Add your entry to [`authorities.yml`](./authorities.yml) with your OpenPGP signi
 
 ## Versions
 
-The format is a draft: `cir_version` follows the specification version, and a minor version can still break records while the draft lasts. Each version is listed in [`CHANGELOG.md`](./CHANGELOG.md) with what to do about breaking changes.
+The format follows semantic versioning and a record carries the full version in `cir_version`. After `1.0.0`, a minor version only adds (optional field, enum value, mirror code) and a patch version changes no record; removing, renaming or tightening anything waits for the next major version. The rules are in [SPEC.md, Versioning](./SPEC.md#versioning), and each version is listed in [`CHANGELOG.md`](./CHANGELOG.md) with what to do about breaking changes.
 
 ## License
 

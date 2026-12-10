@@ -1,0 +1,13 @@
+# Must pass the schema: the smallest internal record.
+cir_version: "1.0.0"
+meta:
+  id: CIR-2026-LAB-0001
+  revision: 1
+  title: "Minimal record"
+  status: draft
+  created: 2026-01-05
+  updated: 2026-01-05
+  tlp: AMBER
+core:
+  tlp: AMBER
+  summary: "The smallest internal record."

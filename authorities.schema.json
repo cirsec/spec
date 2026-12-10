@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cirsec.org/schema/authorities.schema.json",
+  "title": "CIR authorities registry",
+  "description": "Structure of authorities.yml, see SPEC.md, Authorities registry. Not covered here: codes are unique, the fingerprint and the expiration match the key.",
+  "type": "object",
+  "required": ["authorities"],
+  "additionalProperties": false,
+  "properties": {
+    "authorities": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["code", "name", "scope"],
+        "additionalProperties": false,
+        "properties": {
+          "code": { "type": "string", "pattern": "^0[A-Z0-9]{1,7}$" },
+          "name": { "type": "string", "minLength": 1 },
+          "contact": { "type": "string" },
+          "scope": { "type": "string", "minLength": 1 },
+          "fingerprint": { "type": "string", "pattern": "^[0-9A-F]{40}$" },
+          "public_key": { "type": "string", "pattern": "^-----BEGIN PGP PUBLIC KEY BLOCK-----" },
+          "key_expires": { "type": "string", "pattern": "^\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])$" }
+        },
+        "if": { "properties": { "code": { "const": "00" } } },
+        "else": { "required": ["fingerprint", "public_key"] }
+      }
+    }
+  }
+}
